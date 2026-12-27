@@ -1,0 +1,20 @@
+// The CPN tools site on Cloudflare: its own pages (build/, from SvelteKit) as static assets, and each tool's paths forwarded
+// to that tool's Worker (worker/index.ts). Never deployed yet.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tools",
+  "account_id": "ffa37a58d51e5dd1427d48b17b893203",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-21",
+  "assets": {
+    "directory": "./build",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/roi", "/roi/*", "/trials", "/trials/*", "/seed", "/seed/*"],
+  },
+  "services": [
+    { "binding": "ROI", "service": "roi" },
+    { "binding": "TRIALS", "service": "trials" },
+    { "binding": "SEED", "service": "seed-treatments" },
+  ],
+}

@@ -1,0 +1,6 @@
+{
+  "extends": "$app/tsconfig",
+  "compilerOptions": { "strict": true, "noUncheckedIndexedAccess": true, "skipLibCheck": true },
+  "include": ["src", "tests", "packages/cpn-ui/src", "*"],
+  "exclude": ["src/service-worker"]
+}

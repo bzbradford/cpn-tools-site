@@ -1,0 +1,32 @@
+/*
+ * The tokens every CPN tool shares, as a Tailwind v4 theme: import it after 'tailwindcss'. An app adds its
+ * own (chart series, status colors) in its own @theme. Static, so the components here, which use the
+ * variables in scoped CSS that Tailwind doesn't scan, always find them.
+ */
+@theme static {
+  --font-sans: Arial, 'Helvetica Neue', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Roboto Condensed', 'Arial Narrow', Arial, sans-serif;
+
+  /* The width of the page's content: toolbar, title band, main and footer line up on it */
+  --container-page: 90rem;
+
+  /* CPN green; brand-700 is the title band and active controls */
+  --color-brand-50: #edf3df;
+  --color-brand-100: #e2eadb;
+  --color-brand-600: #0b6623;
+  --color-brand-700: #084d1a;
+  --color-brand-800: #063d14;
+  /* CPN lime (rules and accents on green) and yellow (accents on green; never text on white) */
+  --color-accent: #a7c339;
+  --color-yellow: #feda2f;
+
+  --color-surface: #f7f7f2;
+  --color-surface-raised: #fff;
+  /* The title band's light tone */
+  --color-cream: #f6f3ea;
+  --color-cream-line: #e2dfd2;
+  --color-ink: #233b2d;
+  --color-ink-muted: #566359;
+  --color-line: #dce2d7;
+  --color-control: #87967f;
+}
