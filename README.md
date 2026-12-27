@@ -34,10 +34,8 @@ pnpm export:toolbar trials toolbar.html
 pnpm exec wrangler dev -c ../whats-on-your-seed-v2/wrangler.jsonc --port 8803 --inspector-port 9333
 cd ../cpn-roi-app/worker
 pnpm exec wrangler dev -c trials.wrangler.jsonc --port 8802 --inspector-port 9332
-VITE_API_URL=api pnpm build:web && pnpm exec wrangler dev --port 8801 --inspector-port 9331
+pnpm build:web && pnpm exec wrangler dev --port 8801 --inspector-port 9331
 ```
-
-`VITE_API_URL=api` makes the ROI app call its API relative to its own address (`/roi/api`); its default, `/api`, works only at a site's root.
 
 ## Logos
 
