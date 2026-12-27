@@ -2,7 +2,7 @@
 
 The parent site for the Crop Protection Network's decision tools: a home page, a page for the Crop Risk Tool, the shared look, and a router that serves every tool under one address (`/seed/`, `/roi/`, `/trials/`).
 
-**Status: built locally, never deployed.** The plan and its decisions are in `../cpn-roi-app/docs/plans/11-tools-site.md`.
+**Live as a preview at https://tools.cpn-tools.workers.dev** (Cloudflare, until the UW–Madison AWS account). The plan and its decisions are in `../cpn-roi-app/docs/plans/11-tools-site.md`.
 
 ## Stack
 
@@ -23,6 +23,7 @@ pnpm dev                # this site's own pages, live
 pnpm check              # types; also pnpm lint, pnpm test, pnpm format
 pnpm build              # build/
 pnpm serve              # build, then the site and router as deployed, on http://localhost:8800
+pnpm run deploy         # to Cloudflare, by hand (`pnpm exec wrangler login` once); the other tools deploy from their repos
 pnpm export:toolbar trials FILE TITLE [LABEL] [INTRO]   # for the trial summaries: see the ROI repo's docs/deploy.md
 ```
 

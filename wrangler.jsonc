@@ -1,5 +1,5 @@
 // The CPN tools site on Cloudflare: its own pages (build/, from SvelteKit) as static assets, and each tool's paths forwarded
-// to that tool's Worker (worker/index.ts). Not deployed yet.
+// to that tool's Worker (worker/index.ts). At https://tools.cpn-tools.workers.dev; by hand: `pnpm run deploy`.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tools",

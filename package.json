@@ -9,6 +9,7 @@
     "dev": "vite dev",
     "build": "vite build",
     "serve": "vite build && wrangler dev --port 8800 --inspector-port 9330",
+    "deploy": "vite build && wrangler deploy",
     "export:toolbar": "node scripts/export-toolbar.mjs",
     "check": "svelte-kit sync && svelte-check --fail-on-warnings && tsc -p worker/tsconfig.json",
     "lint": "prettier --check . && eslint .",
