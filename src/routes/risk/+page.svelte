@@ -14,10 +14,11 @@
 
 <main id="main" tabindex="-1">
   <TitleBand
+    eyebrow="Disease and insect risk"
     title="Crop Risk Tool"
     intro="Has recent weather favored disease or insects where you farm? Pick your locations on a map and see the risk day by day."
   >
-    <p class="mt-6">
+    <p class="pt-1 pb-6">
       <a
         href={TOOL}
         target="_blank"

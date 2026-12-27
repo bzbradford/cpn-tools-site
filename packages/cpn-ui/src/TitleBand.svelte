@@ -1,82 +1,97 @@
 <script lang="ts">
-  // The band under the toolbar, in one of two tones, green (white text, closed by the lime rule) or cream
-  // (green text, closed by a thin line): the page's title, a sentence on what it is for, and (children)
-  // what belongs on the band, such as an app's tabs.
+  // The dark green band under the toolbar, the same in every tool: in yellow what the tool is, then its title
+  // and a sentence on what it is for. Children sit on the band's foot, against the lime rule: an app's tabs.
   import type { Snippet } from 'svelte'
 
   let {
     title,
+    eyebrow,
     intro,
-    tone = 'green',
     rule = true,
     children,
   }: {
     title: string
+    /** The kind of tool or its topic, above the title */
+    eyebrow?: string
     intro?: string
-    tone?: 'green' | 'cream'
+    /** The lime line that closes the band */
     rule?: boolean
     children?: Snippet
   } = $props()
 </script>
 
-<div class={['band', tone, { rule }]}>
+<div class={['band', { rule }]}>
   <div class="inner">
-    <h1>{title}</h1>
-    {#if intro}<p>{intro}</p>{/if}
+    <div class="title">
+      {#if eyebrow}<p class="eyebrow">{eyebrow}</p>{/if}
+      <h1>{title}</h1>
+      {#if intro}<p class="intro">{intro}</p>{/if}
+    </div>
     {@render children?.()}
   </div>
 </div>
 
 <style>
-  .green {
+  .band {
     background: var(--color-brand-700);
     color: #fff;
   }
-  .green.rule {
+  .rule {
     border-bottom: 6px solid var(--color-accent);
-  }
-  .cream {
-    background: var(--color-cream);
-    color: var(--color-ink);
-  }
-  .cream.rule {
-    border-bottom: 1px solid var(--color-cream-line);
-  }
-  .cream h1 {
-    color: var(--color-brand-700);
   }
   .inner {
     box-sizing: border-box;
     max-width: var(--container-page);
     margin: 0 auto;
-    padding: 2rem 1.5rem 1.75rem;
+    padding: 0 var(--page-gutter, 1.5rem);
+  }
+  .title {
+    padding: 1.75rem 0 1.25rem;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0 0 0.375rem;
+    color: var(--color-yellow);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+  .eyebrow::before {
+    content: '';
+    flex: none;
+    width: 1.5rem;
+    height: 0.25rem;
+    border-radius: 9999px;
+    background: currentColor;
   }
   h1 {
     margin: 0;
     font-family: var(--font-heading);
-    font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+    font-size: 2.25rem;
     font-weight: 700;
-    line-height: 1.1;
+    line-height: 1.11;
     text-wrap: balance;
   }
-  p {
-    max-width: 42rem;
-    margin: 0.75rem 0 0;
-    font-size: 1.125rem;
-    line-height: 1.6;
-  }
-  .green p {
-    color: rgb(255 255 255 / 0.88);
-  }
-  .cream p {
-    color: var(--color-ink-muted);
+  .intro {
+    max-width: 48rem;
+    margin: 0.5rem 0 0;
+    color: rgb(255 255 255 / 0.85);
+    font-size: 1rem;
+    line-height: 1.625;
   }
   @media (max-width: 40rem) {
     .inner {
-      padding: 1.5rem 0.75rem 1.25rem;
+      padding: 0 var(--page-gutter, 0.75rem);
     }
-    p {
-      font-size: 1rem;
+    .title {
+      padding: 1.25rem 0 1rem;
+    }
+    h1 {
+      font-size: 1.875rem;
     }
   }
 </style>

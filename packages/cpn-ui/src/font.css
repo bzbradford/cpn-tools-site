@@ -1,8 +1,26 @@
-/* Roboto Condensed for headings: SIL Open Font License 1.1 (assets/RobotoCondensed-OFL.txt). Bundled, no CDN */
+/*
+ * Bundled, no CDN; both under the SIL Open Font License 1.1 (assets/…-OFL.txt). Roboto Condensed is for
+ * headings, Red Hat Text (UW–Madison's web font) for everything else. Not Avenir Next, which the Crop
+ * Protection Network's site names: its license doesn't allow bundling, so only Apple devices would show it.
+ */
 @font-face {
   font-family: 'Roboto Condensed';
   src: url('./assets/roboto-condensed.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Red Hat Text';
+  src: url('./assets/red-hat-text.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Red Hat Text';
+  src: url('./assets/red-hat-text-italic.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
   font-display: swap;
 }

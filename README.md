@@ -41,4 +41,4 @@ VITE_API_URL=api pnpm build:web && pnpm exec wrangler dev --port 8801 --inspecto
 
 ## Logos
 
-`packages/cpn-ui/src/assets/uw-madison-logo.png` is UW–Madison's horizontal web logo, unmodified, from brand.wisc.edu (2026-12-27).
+In `packages/cpn-ui/src/assets/`: `cpn-logo.png` is the Crop Protection Network's primary logo, scaled down from cropprotectionnetwork.s3.amazonaws.com/brand/cpn-primary-logo.png, and the favicons are its badge (2026-12-27). `uw-madison-logo.png` is UW–Madison's horizontal web logo, unmodified, from brand.wisc.edu (2026-12-27).

@@ -15,6 +15,7 @@
 
 <main id="main" tabindex="-1">
   <TitleBand
+    eyebrow="Decision tools"
     title="Crop protection tools for every point in the season"
     intro="Built on university field trials, EPA registrations and weather models."
     rule={false}

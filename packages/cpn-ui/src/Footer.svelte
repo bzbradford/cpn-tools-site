@@ -9,8 +9,13 @@
   <div class="inner">
     {@render children?.()}
     <p>
-      From the <a href="https://cropprotectionnetwork.org/">Crop Protection Network</a> and the
-      <a href="https://www.wisc.edu/">University of Wisconsin–Madison</a>.
+      From the <a href="https://cropprotectionnetwork.org/" target="_blank" rel="noopener noreferrer">
+        Crop Protection Network
+      </a>
+      and the
+      <a href="https://www.wisc.edu/" target="_blank" rel="noopener noreferrer">
+        University of Wisconsin–Madison
+      </a>.
     </p>
     <p>
       These tools are educational. They don’t replace the product label: read it and follow it before buying

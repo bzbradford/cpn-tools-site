@@ -20,11 +20,16 @@
 <header class="cpn-toolbar">
   <div class="inner">
     <div class="logos">
-      <a class="cpn" href="https://cropprotectionnetwork.org/">
-        <img src={cpnLogo} width="678" height="272" alt="Crop Protection Network" />
+      <a class="cpn" href="https://cropprotectionnetwork.org/" target="_blank" rel="noopener noreferrer">
+        <img src={cpnLogo} width="640" height="232" alt="Crop Protection Network (opens in a new tab)" />
       </a>
-      <a class="uw" href="https://www.wisc.edu/">
-        <img src={uwLogo} width="600" height="262" alt="University of Wisconsin–Madison" />
+      <a class="uw" href="https://www.wisc.edu/" target="_blank" rel="noopener noreferrer">
+        <img
+          src={uwLogo}
+          width="600"
+          height="262"
+          alt="University of Wisconsin–Madison (opens in a new tab)"
+        />
       </a>
     </div>
     <nav aria-label="Tools">
@@ -61,7 +66,7 @@
   .logos {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 0.75rem;
   }
   .logos a {
     display: block;
@@ -73,7 +78,7 @@
     max-width: none;
   }
   .cpn img {
-    height: 3.5rem;
+    height: 2.75rem;
   }
   /* UW–Madison's file is used as issued, with its clear space, so it is set taller to match by eye */
   .uw img {
@@ -119,7 +124,7 @@
   }
   @media (max-width: 63.99rem) {
     .cpn img {
-      height: 3rem;
+      height: 2.375rem;
     }
     .uw img {
       height: 3.625rem;
