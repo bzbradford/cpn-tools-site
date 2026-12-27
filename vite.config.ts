@@ -13,7 +13,7 @@ export default defineConfig({
       // The other tools' pages are not in this build: the router serves them
       prerender: {
         handleHttpError: ({ path, message }) => {
-          if (/^\/(roi|trials|seed)\//.test(path)) return
+          if (/^\/(seed-treatments|fungicide-roi|trial-summaries)\//.test(path)) return
           throw new Error(message)
         },
       },

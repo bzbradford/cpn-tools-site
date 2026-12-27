@@ -55,8 +55,8 @@
         </p>
         <p class="mt-3 max-w-[65ch] leading-relaxed">
           If you are weighing a fungicide, the
-          <a href="/roi/" class="text-brand-600 underline">Fungicide ROI Calculator</a> estimates whether it is
-          expected to pay.
+          <a href="/fungicide-roi/" class="text-brand-600 underline">Fungicide ROI Calculator</a> estimates whether
+          it is expected to pay.
         </p>
       </section>
     </div>

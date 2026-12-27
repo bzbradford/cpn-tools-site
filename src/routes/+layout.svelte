@@ -8,7 +8,9 @@
 
   let { children } = $props()
 
-  const current = $derived(page.route.id === '/' ? 'home' : page.route.id === '/risk' ? 'risk' : undefined)
+  const current = $derived(
+    page.route.id === '/' ? 'home' : page.route.id === '/crop-risk' ? 'risk' : undefined,
+  )
 </script>
 
 <svelte:head>

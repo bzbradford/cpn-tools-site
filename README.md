@@ -1,8 +1,12 @@
 # CPN tools site
 
-The parent site for the Crop Protection Network's decision tools: a home page, a page for the Crop Risk Tool, the shared look, and a router that serves every tool under one address (`/seed/`, `/roi/`, `/trials/`).
+The parent site for the Crop Protection Network's decision tools: a home page, a page for the Crop Risk Tool, the shared look, and a router that serves every tool under one address (`/seed-treatments/`, `/fungicide-roi/`, `/trial-summaries/`).
 
-**Live as a preview at https://tools.cpn-tools.workers.dev** (Cloudflare, until the UW–Madison AWS account). The plan and its decisions are in `../cpn-roi-app/docs/plans/11-tools-site.md`.
+**Live as a preview at https://tools.cpn-tools.workers.dev** (Cloudflare, until UW–Madison hosting is ready).
+
+- [CLAUDE.md](CLAUDE.md): the tools and their repos, how they depend on each other, and how we work.
+- [PLAN.md](PLAN.md): the plan for the tools as a set.
+- [docs/decisions.md](docs/decisions.md), [docs/deploy.md](docs/deploy.md): what was decided and why; deploying, changing the shared look, adding a tool, moving to AWS.
 
 ## Stack
 
@@ -13,7 +17,7 @@ SvelteKit 3 with TypeScript and Tailwind v4, built by the static adapter into pl
 - `worker/index.ts`: the router. Each tool keeps its own Worker, reached over a service binding (`wrangler.jsonc`).
 - `scripts/export-toolbar.mjs`: writes the toolbar and title band as one HTML file, for the Quarto book of trial summaries.
 
-**To add a tool:** `packages/cpn-ui/src/tools.ts` (the toolbar), `src/lib/season.ts` (the home page), and, if it is served here, `worker/index.ts`, `wrangler.jsonc` and the prerender exceptions in `vite.config.ts`.
+**To add a tool:** [docs/deploy.md](docs/deploy.md#adding-a-tool-or-changing-a-path).
 
 ## Commands
 

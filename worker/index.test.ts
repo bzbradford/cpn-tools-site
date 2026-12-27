@@ -29,39 +29,52 @@ function get(path: string) {
 
 test.each([
   ['/', 'site /'],
-  ['/risk/', 'site /risk/'],
+  ['/crop-risk/', 'site /crop-risk/'],
   ['/seeds/', 'site /seeds/'],
   ['/constructor/', 'site /constructor/'],
-  ['/seed/', 'seed /'],
-  ['/seed/data/catalog.json', 'seed /data/catalog.json'],
-  ['/roi/api/v1/crops?x=1', 'roi /api/v1/crops?x=1'],
-  ['/trials/corn-foliar', 'trials /corn-foliar'],
+  ['/seed-treatments/', 'seed /'],
+  ['/seed-treatments/data/catalog.json', 'seed /data/catalog.json'],
+  ['/fungicide-roi/api/v1/crops?x=1', 'roi /api/v1/crops?x=1'],
+  ['/trial-summaries/corn-foliar', 'trials /corn-foliar'],
 ])('%s goes to %s', async (path, expected) => {
   await get(path)
   expect(calls).toEqual([expected])
 })
 
 test('a tool is told the prefix it is served under', async () => {
-  await get('/roi/api/docs')
-  await get('/risk/')
-  expect(prefixes).toEqual(['/roi', null])
+  await get('/fungicide-roi/api/docs')
+  await get('/crop-risk/')
+  expect(prefixes).toEqual(['/fungicide-roi', null])
 })
 
 test('a tool without its trailing slash is redirected, query kept', async () => {
-  const response = await get('/seed?embed')
+  const response = await get('/seed-treatments?embed')
   expect(response.status).toBe(308)
-  expect(response.headers.get('Location')).toBe('/seed/?embed')
+  expect(response.headers.get('Location')).toBe('/seed-treatments/?embed')
   expect(calls).toEqual([])
 })
 
 test.each([
-  ['/corn-foliar', '/trials/corn-foliar'],
-  [`${HOST}/corn-foliar?a=1`, '/trials/corn-foliar?a=1'],
-  ['/trials/corn-foliar', '/trials/corn-foliar'],
+  ['/corn-foliar', '/trial-summaries/corn-foliar'],
+  [`${HOST}/corn-foliar?a=1`, '/trial-summaries/corn-foliar?a=1'],
+  ['/trial-summaries/corn-foliar', '/trial-summaries/corn-foliar'],
   ['https://elsewhere.example/x', 'https://elsewhere.example/x'],
 ])('a tool redirecting to %s sends the reader to %s', async (location, expected) => {
   answer = () => new Response(null, { status: 307, headers: { Location: location } })
-  const response = await get('/trials/corn-foliar.html')
+  const response = await get('/trial-summaries/corn-foliar.html')
   expect(response.status).toBe(307)
   expect(response.headers.get('Location')).toBe(expected)
+})
+
+test.each([
+  ['/roi', '/fungicide-roi/'],
+  ['/roi/api/v1/crops?x=1', '/fungicide-roi/api/v1/crops?x=1'],
+  ['/seed/?q=maxim', '/seed-treatments/?q=maxim'],
+  ['/trials/corn-foliar', '/trial-summaries/corn-foliar'],
+  ['/risk/', '/crop-risk/'],
+])('the first path %s moved to %s', async (path, expected) => {
+  const response = await get(path)
+  expect(response.status).toBe(308)
+  expect(response.headers.get('Location')).toBe(expected)
+  expect(calls).toEqual([])
 })
