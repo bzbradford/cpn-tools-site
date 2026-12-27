@@ -25,9 +25,10 @@ export default {
 
     const inner = new URL(url)
     inner.pathname = url.pathname.slice(prefix.length)
-    const response = await env[TOOLS[name as keyof typeof TOOLS]].fetch(
-      new Request(inner, new Request(request, { redirect: 'manual' })),
-    )
+    const forwarded: Request = new Request(inner, new Request(request, { redirect: 'manual' }))
+    // For a tool that writes its own address into a page (the ROI API's docs)
+    forwarded.headers.set('X-Forwarded-Prefix', prefix)
+    const response = await env[TOOLS[name as keyof typeof TOOLS]].fetch(forwarded)
 
     const location = response.headers.get('Location')
     if (!location) return response

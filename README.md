@@ -11,7 +11,7 @@ SvelteKit 3 with TypeScript and Tailwind v4, built by the static adapter into pl
 - `src/`: the site's pages. The home page's text for each tool is in `src/lib/season.ts`.
 - `packages/cpn-ui/`: the shared look, `@cpn/ui`: tokens, font, logos, and the `Toolbar`, `TitleBand` and `Footer` components. They use scoped CSS and the tokens, not Tailwind classes, so an app needs no Tailwind setup for them.
 - `worker/index.ts`: the router. Each tool keeps its own Worker, reached over a service binding (`wrangler.jsonc`).
-- `scripts/export-toolbar.mjs`: writes the toolbar as one HTML file, for the Quarto book of trial summaries.
+- `scripts/export-toolbar.mjs`: writes the toolbar and title band as one HTML file, for the Quarto book of trial summaries.
 
 **To add a tool:** `packages/cpn-ui/src/tools.ts` (the toolbar), `src/lib/season.ts` (the home page), and, if it is served here, `worker/index.ts`, `wrangler.jsonc` and the prerender exceptions in `vite.config.ts`.
 
@@ -23,7 +23,7 @@ pnpm dev                # this site's own pages, live
 pnpm check              # types; also pnpm lint, pnpm test, pnpm format
 pnpm build              # build/
 pnpm serve              # build, then the site and router as deployed, on http://localhost:8800
-pnpm export:toolbar trials toolbar.html
+pnpm export:toolbar trials FILE TITLE [LABEL] [INTRO]   # for the trial summaries: see the ROI repo's docs/deploy.md
 ```
 
 ## With the other tools

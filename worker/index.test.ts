@@ -5,9 +5,11 @@ import router from './index'
 const HOST = 'https://tools.example'
 let calls: string[]
 let answer: () => Response
+let prefixes: (string | null)[]
 
 beforeEach(() => {
   calls = []
+  prefixes = []
   answer = () => new Response('ok')
 })
 
@@ -15,6 +17,7 @@ function get(path: string) {
   const worker = (name: string) => ({
     fetch: vi.fn(async (request: Request) => {
       const { pathname, search } = new URL(request.url)
+      prefixes.push(request.headers.get('X-Forwarded-Prefix'))
       calls.push(`${name} ${pathname}${search}`)
       return answer()
     }),
@@ -36,6 +39,12 @@ test.each([
 ])('%s goes to %s', async (path, expected) => {
   await get(path)
   expect(calls).toEqual([expected])
+})
+
+test('a tool is told the prefix it is served under', async () => {
+  await get('/roi/api/docs')
+  await get('/risk/')
+  expect(prefixes).toEqual(['/roi', null])
 })
 
 test('a tool without its trailing slash is redirected, query kept', async () => {

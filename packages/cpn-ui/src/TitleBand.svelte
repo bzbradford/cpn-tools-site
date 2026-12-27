@@ -8,6 +8,7 @@
     eyebrow,
     intro,
     rule = true,
+    titleTag = 'h1',
     children,
   }: {
     title: string
@@ -16,6 +17,8 @@
     intro?: string
     /** The lime line that closes the band */
     rule?: boolean
+    /** 'p' where the page has a main heading of its own, such as a book's chapters */
+    titleTag?: 'h1' | 'p'
     children?: Snippet
   } = $props()
 </script>
@@ -24,7 +27,7 @@
   <div class="inner">
     <div class="title">
       {#if eyebrow}<p class="eyebrow">{eyebrow}</p>{/if}
-      <h1>{title}</h1>
+      <svelte:element this={titleTag} class="name">{title}</svelte:element>
       {#if intro}<p class="intro">{intro}</p>{/if}
     </div>
     {@render children?.()}
@@ -68,7 +71,7 @@
     border-radius: 9999px;
     background: currentColor;
   }
-  h1 {
+  .name {
     margin: 0;
     font-family: var(--font-heading);
     font-size: 2.25rem;
@@ -90,7 +93,7 @@
     .title {
       padding: 1.25rem 0 1rem;
     }
-    h1 {
+    .name {
       font-size: 1.875rem;
     }
   }
