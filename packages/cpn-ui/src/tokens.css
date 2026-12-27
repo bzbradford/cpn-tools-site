@@ -10,15 +10,25 @@
   /* The width of the page's content: toolbar, title band, main and footer line up on it */
   --container-page: 90rem;
 
-  /* CPN green; brand-700 is the title band and active controls */
+  /*
+   * CPN's brand colors (2026-12), from cropprotectionnetwork.org and its logo. brand-700 is the title band and
+   * active controls, 600 links and hover, 800 text on lime. Lime is for rules and accents on green; yellow for
+   * accents on green, never text on white: CPN's gold is #e4a923, lightened here to read as small text on 700.
+   */
   --color-brand-50: #edf3df;
   --color-brand-100: #e2eadb;
+  --color-brand-600: #347a3e;
+  --color-brand-700: #00572f;
+  --color-brand-800: #00321b;
+  --color-accent: #6ba041;
+  --color-yellow: #e8b440;
+  /* The tools' own colors before that: to go back, swap these in for the five above
   --color-brand-600: #0b6623;
   --color-brand-700: #084d1a;
   --color-brand-800: #063d14;
-  /* CPN lime (rules and accents on green) and yellow (accents on green; never text on white) */
   --color-accent: #a7c339;
   --color-yellow: #feda2f;
+  */
 
   --color-surface: #f7f7f2;
   --color-surface-raised: #fff;
