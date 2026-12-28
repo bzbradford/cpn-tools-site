@@ -26,7 +26,7 @@ SvelteKit 3 with TypeScript and Tailwind v4, built by the static adapter into pl
 pnpm install
 pnpm dev                # this site's own pages, live
 pnpm check              # types; also pnpm lint, pnpm test, pnpm format
-pnpm build              # build/
+pnpm build              # build/; GitHub runs these checks and the build on every push (.github/workflows/ci.yml)
 pnpm serve              # build, then the site and router as deployed, on http://localhost:8800
 pnpm run deploy         # to Cloudflare, by hand (`pnpm exec wrangler login` once); the other tools deploy from their repos
 pnpm export:toolbar trials FILE TITLE [LABEL] [INTRO]   # for the trial summaries: see the ROI repo's docs/deploy.md

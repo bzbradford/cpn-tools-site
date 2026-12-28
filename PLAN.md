@@ -13,11 +13,8 @@ The plan for the CPN tools as a set: what's next and what's open. Each tool's ow
 
 ## Smaller things
 
-- **The trial summaries' figures** are images in the old green and Arial: redraw them in the shared look.
 - **More shared parts:** the seed tool's buttons, cards and badges (`src/components/ui/`) into `@cpn/ui`, when a second tool needs them.
 - **A version number for `@cpn/ui`** instead of a commit, if keeping the apps' pins in step becomes a nuisance.
-- **CI here:** nothing runs the checks on GitHub yet.
-- **The Crop Risk Tool** in the shared look, or at least with a link back, with its maintainer.
 
 ## The trial data app
 
