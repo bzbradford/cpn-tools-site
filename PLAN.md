@@ -27,7 +27,9 @@ An app to browse and download the curated fungicide trials in `cpn-trial-data`. 
 - **Where:** in the `cpn-trial-data` repo, as a web app beside the pipeline that makes its data, the way the seed tool is built. Served here at a path of its own, such as `/trial-data/`.
 - **A simple first version:** static, no database: a page per crop system over the exports, with filters and CSV and Excel downloads.
 - **If the other team builds it,** the exports are the handoff: tidy tables with a data dictionary and checksums (`cpn-trial-data/README.md`).
-- **To settle before anything is public:** the trial teams' permission to publish plot-level data, and which trials to hold back. The public trial summaries already leave some out.
+- **How to cite the data** is part of the app: the citation shown with every download and included in the files.
+- **The data stay private until then:** the `cpn-trial-data` repo is public, but holds only the code, the record of problems and the file inventories.
+- **To settle before the data are public:** the trial teams' permission to publish plot-level data, and which trials to hold back. The public trial summaries already leave some out.
 
 ## Open questions
 
