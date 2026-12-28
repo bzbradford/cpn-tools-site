@@ -1,12 +1,12 @@
 // Draws the tool icons, every option tried, as SVG files: framed like the logo, and in bare/ the picture alone.
-//   node scripts/icons/build.mjs [folder]    (design/icons without one)
+//   node scripts/icons/build.mjs [folder]    (tmp/icons without one)
 // The pictures are in icons.mjs, the colors and shapes they share in lib.mjs. The home page's four are copies of
 // bare/ ones in src/lib/icons/: seed-2-bag-2, risk-4-leaf-map-2, roi-3-aerial-2 and trials-2-landscape-2.
 import fs from 'node:fs'
 import { ICONS } from './icons.mjs'
 import { setPre } from './lib.mjs'
 
-const folder = process.argv[2] ?? new URL('../../design/icons', import.meta.url).pathname
+const folder = process.argv[2] ?? new URL('../../tmp/icons', import.meta.url).pathname
 fs.mkdirSync(`${folder}/bare`, { recursive: true })
 const box = (inset, r) =>
   `<rect x="${inset}" y="${inset}" width="${256 - 2 * inset}" height="${256 - 2 * inset}" rx="${r}"`

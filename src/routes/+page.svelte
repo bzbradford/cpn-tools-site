@@ -1,7 +1,6 @@
 <script lang="ts">
   import { TitleBand } from '@cpn/ui'
 
-  import Corn from '#lib/Corn.svelte'
   import { SEASON } from '#lib/season.ts'
 </script>
 
@@ -18,103 +17,98 @@
     eyebrow="Decision tools"
     title="Crop protection tools for every point in the season"
     intro="Built on university field trials, EPA registrations and weather models."
-    rule={false}
   />
 
-  <!-- The band's lime rule is the soil line: each tool's plant stands on it, its roots and text below -->
-  <div class="season">
-    <ul class="cols">
-      {#each SEASON as tool (tool.id)}
-        <li class="tool">
-          <div class="scene">
-            <div class="shoot"><Corn stage={tool.stage} part="shoot" /></div>
-            <div class="root"><Corn stage={tool.stage} part="root" /></div>
-          </div>
-          <div class="text">
-            <p class="text-ink-muted">{tool.when}</p>
-            <h2 class="mt-0.5 text-2xl font-bold">
-              <a
-                href={tool.path}
-                class="text-brand-700 underline decoration-accent decoration-2 underline-offset-4 hover:decoration-brand-600"
-              >
-                {tool.name}
-              </a>
-            </h2>
-            <p class="mt-2 max-w-[38ch] leading-relaxed">{tool.text}</p>
-          </div>
-        </li>
-      {/each}
-    </ul>
-  </div>
+  <ul class="cards">
+    {#each SEASON as tool (tool.id)}
+      <li class="card">
+        <img class="icon" src={tool.icon} alt="" width="256" height="256" />
+        <div class="name">
+          <p class="text-sm text-ink-muted">{tool.when}</p>
+          <h2 class="mt-0.5 text-2xl/tight font-bold text-brand-700">
+            <a href={tool.path}>{tool.name}</a>
+          </h2>
+        </div>
+        <p class="text leading-relaxed">{tool.text}</p>
+      </li>
+    {/each}
+  </ul>
 </main>
 
 <style>
-  .season {
-    --shoot: clamp(9rem, 17vw, 15rem);
-    --rule: 6px;
-    background: linear-gradient(
-      var(--color-brand-700) var(--shoot),
-      var(--color-accent) var(--shoot) calc(var(--shoot) + var(--rule)),
-      transparent 0
-    );
-  }
-  .cols {
+  .cards {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    column-gap: 2rem;
+    gap: 1.5rem;
     max-width: var(--container-page);
     margin: 0 auto;
-    padding: 0 1.5rem 3.5rem;
+    padding: 2.5rem 1.5rem 3.5rem;
   }
-  .shoot {
-    height: var(--shoot);
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: var(--color-surface-raised);
   }
-  .root {
-    height: 3.75rem;
-    margin-top: var(--rule);
+  .icon {
+    width: 100%;
+    height: auto;
   }
-  /* The drawings keep to the left edge of their text */
-  .scene {
-    width: calc(var(--shoot) * 200 / 220);
-    margin-left: calc(var(--shoot) * -0.12);
+  .name {
+    padding: 1.125rem 1.25rem 0;
   }
   .text {
-    margin-top: 0.75rem;
+    padding: 0.5rem 1.25rem 1.5rem;
   }
-  @media (max-width: 56rem) {
-    /* One tool per row, its plant beside it, each on its own piece of ground */
-    .season {
-      --shoot: 6.5rem;
-      background: none;
+  /* The whole card is the link's target */
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .card:hover {
+    border-color: var(--color-brand-600);
+  }
+  .card:hover a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+  }
+  .card:has(a:focus-visible) {
+    outline: 3px solid var(--color-brand-600);
+    outline-offset: 3px;
+  }
+  a:focus-visible {
+    outline: none;
+  }
+  @media (max-width: 64rem) {
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
     }
-    .cols {
+  }
+  @media (max-width: 40rem) {
+    /* Icon and name side by side, so that all four tools are a short scroll */
+    .cards {
       grid-template-columns: 1fr;
-      padding: 0;
+      gap: 0.75rem;
+      padding: 1rem 0.75rem 2rem;
     }
-    .tool {
+    .card {
       display: grid;
-      grid-template-columns: 6.5rem 1fr;
-      column-gap: 1rem;
-      padding-right: 0.75rem;
+      grid-template-columns: 7.5rem 1fr;
+      align-items: center;
     }
-    .tool:not(:last-child) .text {
-      border-bottom: 1px solid var(--color-line);
-    }
-    .scene {
-      width: auto;
-      margin: 0;
-      background: linear-gradient(
-        var(--color-brand-700) var(--shoot),
-        var(--color-accent) var(--shoot) calc(var(--shoot) + var(--rule)),
-        transparent 0
-      );
-    }
-    .root {
-      height: 1.875rem;
+    .name {
+      padding: 0.75rem 1rem;
     }
     .text {
-      margin: 0;
-      padding: 1rem 0 1.5rem;
+      grid-column: 1 / -1;
+      padding: 0.75rem 1rem 1rem;
     }
   }
 </style>

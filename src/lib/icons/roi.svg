@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" stroke-linejoin="round">
+<g transform="translate(-2 -2) scale(1.015625)">
+<g transform="translate(132 124) rotate(38)">
+<path fill="#347a3e" d="M-220 -240L-175.5 -240L-175.5 240L-220 240Z"/>
+<path fill="#00572f" d="M-176 -240L-131.5 -240L-131.5 240L-176 240Z"/>
+<path fill="#347a3e" d="M-132 -240L-87.5 -240L-87.5 240L-132 240Z"/>
+<path fill="#00572f" d="M-88 -240L-43.5 -240L-43.5 240L-88 240Z"/>
+<path fill="#347a3e" d="M-44 -240L0.5 -240L0.5 240L-44 240Z"/>
+<path fill="#00572f" d="M0 -240L44.5 -240L44.5 240L0 240Z"/>
+<path fill="#347a3e" d="M44 -240L88.5 -240L88.5 240L44 240Z"/>
+<path fill="#00572f" d="M88 -240L132.5 -240L132.5 240L88 240Z"/>
+<path fill="#347a3e" d="M132 -240L176.5 -240L176.5 240L132 240Z"/>
+<path fill="#00572f" d="M176 -240L220.5 -240L220.5 240L176 240Z"/>
+<path fill="#e4a923" d="M-88 0L88 0L88 240L-88 240Z"/>
+<path fill="#f0c75e" d="M-44 0L0 0L0 240L-44 240Z"/>
+<path fill="#f0c75e" d="M44 0L88 0L88 240L44 240Z"/>
+<path fill="none" stroke="#fff" stroke-width="8" d="M-88 0V240M88 0V240"/>
+<g transform="translate(4 -6) scale(1.06)">
+<g transform="translate(4 17)">
+<path fill="#00321b" d="M-38 72Q-41 62 -33 62L0 56L33 62Q41 62 38 72L35 86L0 92L-35 86Z"/>
+<path fill="#00321b" d="M-104 -24Q-109 -24 -109 -18L-107 6Q-106 12 -100 12L0 20L100 12Q106 12 107 6L109 -18Q109 -24 104 -24L0 -34Z"/>
+<path fill="#00321b" d="M0 -88C11 -88 15 -74 15 -56L13 20L6 90H-6L-13 20L-15 -56C-15 -74 -11 -88 0 -88Z"/>
+</g>
+<path fill="#fff" d="M-38 72Q-41 62 -33 62L0 56L33 62Q41 62 38 72L35 86L0 92L-35 86Z"/>
+<path fill="#fff" d="M-104 -24Q-109 -24 -109 -18L-107 6Q-106 12 -100 12L0 20L100 12Q106 12 107 6L109 -18Q109 -24 104 -24L0 -34Z"/>
+<path fill="#fff" d="M0 -88C11 -88 15 -74 15 -56L13 20L6 90H-6L-13 20L-15 -56C-15 -74 -11 -88 0 -88Z"/>
+<path fill="#00572f" d="M0 -58C7 -58 9 -50 9 -42V-20H-9V-42C-9 -50 -7 -58 0 -58Z"/>
+<path fill="none" stroke="#6ba041" stroke-width="6" d="M-64 -29V16M64 -29V16"/>
+<path fill="none" stroke="#fff" stroke-width="7" d="M-28 -92H28"/>
+</g>
+</g>
+</g>
+</svg>

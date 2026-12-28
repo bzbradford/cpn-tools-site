@@ -12,11 +12,11 @@ The parent site for the Crop Protection Network's decision tools: a home page, a
 
 SvelteKit 3 with TypeScript and Tailwind v4, built by the static adapter into plain HTML pages without scripts, so any static host can serve them. The router is a Cloudflare Worker.
 
-- `src/`: the site's pages. The home page's text for each tool is in `src/lib/season.ts`.
+- `src/`: the site's pages. The home page's text and icon for each tool are in `src/lib/season.ts`, the icons themselves in `src/lib/icons/`.
 - `packages/cpn-ui/`: the shared look, `@cpn/ui`: tokens, font, logos, and the `Toolbar`, `TitleBand` and `Footer` components. They use scoped CSS and the tokens, not Tailwind classes, so an app needs no Tailwind setup for them.
 - `worker/index.ts`: the router. Each tool keeps its own Worker, reached over a service binding (`wrangler.jsonc`).
 - `scripts/export-toolbar.mjs`: writes the toolbar and title band as one HTML file, for the Quarto book of trial summaries.
-- `scripts/icons/`: draws the home page's tool icons and the other options tried, as SVG (`node scripts/icons/build.mjs`).
+- `scripts/icons/`: draws the home page's tool icons and the other options tried, as SVG, into `tmp/icons/` (`node scripts/icons/build.mjs`). Copy the ones in use to `src/lib/icons/`.
 
 **To add a tool:** [docs/deploy.md](docs/deploy.md#adding-a-tool-or-changing-a-path).
 

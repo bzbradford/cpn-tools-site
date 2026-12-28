@@ -38,7 +38,7 @@ To try a change in an app before pushing it, point its pin at `git+file:///<path
 ## Adding a tool, or changing a path
 
 1. `packages/cpn-ui/src/tools.ts`: the toolbar.
-2. `src/lib/season.ts`: the home page.
+2. `src/lib/season.ts`: the home page, with an icon in `src/lib/icons/`.
 3. If it is served here: `worker/index.ts`, `wrangler.jsonc` (the binding and `run_worker_first`) and the exceptions in `vite.config.ts`.
 4. The app: relative asset paths, and the toolbar shown only under its path (`tools-site.ts` in the existing apps).
 5. Then the steps above, so every toolbar has it. For a changed path, keep a redirect (`MOVED` in the router). Deploy the apps before this site.
