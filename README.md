@@ -16,6 +16,7 @@ SvelteKit 3 with TypeScript and Tailwind v4, built by the static adapter into pl
 - `packages/cpn-ui/`: the shared look, `@cpn/ui`: tokens, font, logos, and the `Toolbar`, `TitleBand` and `Footer` components. They use scoped CSS and the tokens, not Tailwind classes, so an app needs no Tailwind setup for them.
 - `worker/index.ts`: the router. Each tool keeps its own Worker, reached over a service binding (`wrangler.jsonc`).
 - `scripts/export-toolbar.mjs`: writes the toolbar and title band as one HTML file, for the Quarto book of trial summaries.
+- `scripts/icons/`: draws the home page's tool icons and the other options tried, as SVG (`node scripts/icons/build.mjs`).
 
 **To add a tool:** [docs/deploy.md](docs/deploy.md#adding-a-tool-or-changing-a-path).
 
