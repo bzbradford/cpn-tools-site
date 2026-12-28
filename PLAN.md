@@ -6,11 +6,10 @@ The plan for the CPN tools as a set: what's next and what's open. Each tool's ow
 
 ## Next
 
-1. **Choose the colors:** CPN's 2026 brand colors are on trial. The tools' earlier ones are commented beside them in `packages/cpn-ui/src/tokens.css`.
-2. **A trial data app** ([below](#the-trial-data-app)).
-3. **Redirect the tools' own addresses** once the preview is accepted. Keep the seed tool's `data/` answering at its old address, because downloaded offline copies check it for updates, and retire its GitHub Pages copy. Then each app can drop its stand-in header.
-4. **Replace what cropprotectionnetwork.org embeds or links to** (the seed tool's first version, the old ROI calculator) with these, with the CPN website team.
-5. **Move to UW–Madison AWS** once the account and hostname exist ([docs/deploy.md](docs/deploy.md#moving-to-aws)).
+1. **A trial data app** ([below](#the-trial-data-app)).
+2. **Redirect the tools' own addresses** once the preview is accepted. Keep the seed tool's `data/` answering at its old address, because downloaded offline copies check it for updates, and retire its GitHub Pages copy. Then each app can drop its stand-in header.
+3. **Replace what cropprotectionnetwork.org embeds or links to** (the seed tool's first version, the old ROI calculator) with these, with the CPN website team.
+4. **Move to UW–Madison AWS** once the account and hostname exist ([docs/deploy.md](docs/deploy.md#moving-to-aws)).
 
 ## Smaller things
 
